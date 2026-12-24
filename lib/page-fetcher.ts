@@ -1110,8 +1110,8 @@ export const fetchHomepageOrThrow = cache(async function fetchHomepageOrThrow(
     supabase.from('pages').select('*').eq('is_index', true).is('page_folder_id', null).eq('is_published', isPublished).is('deleted_at', null).limit(1).single(),
   ]);
 
-  if (homepageError && homepageError.code !== NO_ROWS_ERROR_CODE) {
-    throw new Error(`Failed to fetch homepage: ${homepageError.message}`);
+  // Tables don't exist until the setup wizard has run
+  if (homepageError?.code === 'PGRST205') return null;
   }
 
   if (localesError) {
