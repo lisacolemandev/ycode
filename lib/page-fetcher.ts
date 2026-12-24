@@ -1112,6 +1112,8 @@ export const fetchHomepageOrThrow = cache(async function fetchHomepageOrThrow(
 
   // Tables don't exist until the setup wizard has run
   if (homepageError?.code === 'PGRST205') return null;
+  if (homepageError && homepageError.code !== NO_ROWS_ERROR_CODE) {
+    throw new Error(`Failed to fetch homepage: ${homepageError.message}`);
   }
 
   if (localesError) {
