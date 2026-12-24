@@ -1,7 +1,7 @@
 {
   "version": 2,
   "name": "ycode",
-  "buildCommand": "npm run migrate:latest && npm run build",
+  "buildCommand": "npm run build",
   "outputDirectory": ".next",
   "installCommand": "npm install",
   "framework": "nextjs",
